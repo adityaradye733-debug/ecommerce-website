@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Products – SareeStyle Admin</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-body" data-admin-page="products">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        SareeStyle Admin
+        <span>Store Management Console</span>
+      </div>
+      <a href="dashboard.html" class="admin-nav-link">📊 Dashboard</a>
+      <a href="products.html" class="admin-nav-link active">🥻 Manage Products</a>
+      <a href="add-product.html" class="admin-nav-link">➕ Add Product</a>
+      <a href="categories.html" class="admin-nav-link">🗂️ Categories</a>
+      <a href="orders.html" class="admin-nav-link">📦 Orders</a>
+      <a href="customers.html" class="admin-nav-link">👥 Customers</a>
+      <a href="../index.html" class="admin-nav-link">🛍️ View Store</a>
+      <button type="button" class="admin-nav-link" id="admin-logout-btn">🚪 Logout</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h2 style="color:var(--secondary);font-size:20px;">Manage Sarees</h2>
+          <span style="font-size:12px;color:var(--text-muted);">Edit or delete products stored in localStorage</span>
+        </div>
+        <a href="add-product.html" class="btn btn-primary btn-sm">+ Add New Saree</a>
+      </div>
+
+      <div class="panel">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>MRP</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
