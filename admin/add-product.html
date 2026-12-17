@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add / Edit Saree – SareeStyle Admin</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-body" data-admin-page="add-product">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        SareeStyle Admin
+        <span>Store Management Console</span>
+      </div>
+      <a href="dashboard.html" class="admin-nav-link">📊 Dashboard</a>
+      <a href="products.html" class="admin-nav-link">🥻 Manage Products</a>
+      <a href="add-product.html" class="admin-nav-link active">➕ Add Product</a>
+      <a href="categories.html" class="admin-nav-link">🗂️ Categories</a>
+      <a href="orders.html" class="admin-nav-link">📦 Orders</a>
+      <a href="customers.html" class="admin-nav-link">👥 Customers</a>
+      <a href="../index.html" class="admin-nav-link">🛍️ View Store</a>
+      <button type="button" class="admin-nav-link" id="admin-logout-btn">🚪 Logout</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h2 id="product-form-heading" style="color:var(--secondary);font-size:20px;">Add New Saree</h2>
+        <a href="products.html" class="btn btn-outline btn-sm">← Back to Products</a>
+      </div>
+
+      <div class="panel" style="max-width:780px;">
+        <form id="product-crud-form" novalidate>
+          <input type="hidden" id="edit-product-id" />
+
+          <div class="form-group">
+            <label for="prod-name">Saree Name *</label>
+            <input type="text" id="prod-name" class="form-control" placeholder="e.g. Pink Kanjivaram Silk Saree" required />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label for="prod-category">Category *</label>
+              <select id="prod-category" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="prod-fabric">Fabric</label>
+              <input type="text" id="prod-fabric" class="form-control" placeholder="e.g. Pure Silk, Georgette" value="Art Silk" />
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label for="prod-price">Selling Price (₹) *</label>
+              <input type="number" id="prod-price" class="form-control" min="1" required />
+            </div>
+            <div class="form-group">
+              <label for="prod-mrp">Original MRP (₹) *</label>
+              <input type="number" id="prod-mrp" class="form-control" min="1" required />
+            </div>
+            <div class="form-group">
+              <label for="prod-stock">Stock Quantity *</label>
+              <input type="number" id="prod-stock" class="form-control" min="0" value="20" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-image-file">Upload Image File (Preview)</label>
+            <input type="file" id="prod-image-file" class="form-control" accept="image/*" />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-image-url">Or Image URL *</label>
+            <input type="url" id="prod-image-url" class="form-control" placeholder="https://images.unsplash.com/..." required />
+            <div class="img-preview-box">
+              <img id="prod-image-preview" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=400&q=80" alt="Preview" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-desc">Description</label>
+            <textarea id="prod-desc" rows="3" class="form-control" placeholder="Describe weave, blouse piece, occasion..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Save Saree</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
