@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customers – SareeStyle Admin</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-body" data-admin-page="customers">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        SareeStyle Admin
+        <span>Store Management Console</span>
+      </div>
+      <a href="dashboard.html" class="admin-nav-link">📊 Dashboard</a>
+      <a href="products.html" class="admin-nav-link">🥻 Manage Products</a>
+      <a href="add-product.html" class="admin-nav-link">➕ Add Product</a>
+      <a href="categories.html" class="admin-nav-link">🗂️ Categories</a>
+      <a href="orders.html" class="admin-nav-link">📦 Orders</a>
+      <a href="customers.html" class="admin-nav-link active">👥 Customers</a>
+      <a href="../index.html" class="admin-nav-link">🛍️ View Store</a>
+      <button type="button" class="admin-nav-link" id="admin-logout-btn">🚪 Logout</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h2 style="color:var(--secondary);font-size:20px;">Registered Customers</h2>
+      </div>
+
+      <div class="panel">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+              </tr>
+            </thead>
+            <tbody id="admin-customers-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
