@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saree Details – SareeStyle</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="top-bar">
+    ✨ Free Delivery above ₹499 • Easy 7-Day Returns • Cash on Delivery Available
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+        <a href="index.html" class="logo">
+          <span class="logo-icon">S</span> SareeStyle
+        </a>
+
+        <form class="search-box" id="header-search-form">
+          <input type="text" id="header-search-input" placeholder="Search Silk, Banarasi, Cotton, Party Wear sarees..." />
+          <button type="submit">Search</button>
+        </form>
+
+        <div class="header-actions">
+          <a href="login.html" class="action-link" id="auth-link">
+            <span class="icon">👤</span>
+            <span id="auth-label">Login</span>
+          </a>
+          <a href="wishlist.html" class="action-link">
+            <span class="icon">❤️</span>
+            <span class="badge" id="wishlist-count">0</span>
+            <span>Wishlist</span>
+          </a>
+          <a href="cart.html" class="action-link">
+            <span class="icon">🛒</span>
+            <span class="badge" id="cart-count">0</span>
+            <span>Cart</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-bar" id="nav-bar">
+      <div class="container">
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="products.html">All Sarees</a>
+          <a href="products.html?category=Silk%20Sarees">Silk</a>
+          <a href="products.html?category=Banarasi%20Sarees">Banarasi</a>
+          <a href="products.html?category=Cotton%20Sarees">Cotton</a>
+          <a href="products.html?category=Georgette%20Sarees">Georgette</a>
+          <a href="products.html?category=Party%20Wear%20Sarees">Party Wear</a>
+          <a href="products.html?category=Wedding%20Sarees">Wedding</a>
+          <a href="admin/login.html">Admin</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container" style="margin-top:24px;" id="product-details-container"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        © 2026 SareeStyle. Built with HTML5, CSS3 & Vanilla JavaScript (Frontend Demo).
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>
