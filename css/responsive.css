@@ -1,0 +1,115 @@
+/* =========================================================
+   SareeStyle - Responsive Stylesheet
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .categories-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .slide {
+    padding: 30px;
+    height: 340px;
+  }
+  .slide-content h1 {
+    font-size: 32px;
+  }
+  .slide-image {
+    width: 280px;
+    height: 270px;
+  }
+  .listing-layout {
+    grid-template-columns: 220px 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header-main {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .search-box {
+    order: 3;
+    max-width: 100%;
+    width: 100%;
+  }
+  .mobile-menu-btn {
+    display: block;
+  }
+  .nav-bar {
+    display: none;
+  }
+  .nav-bar.open {
+    display: block;
+  }
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-links a {
+    width: 100%;
+  }
+  .slide {
+    flex-direction: column;
+    text-align: center;
+    height: auto;
+    padding: 28px 20px 44px;
+    gap: 18px;
+  }
+  .slide-content h1 {
+    font-size: 26px;
+  }
+  .slide-image {
+    width: 220px;
+    height: 210px;
+  }
+  .trust-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .product-img-wrap {
+    height: 220px;
+  }
+  .offers-grid,
+  .reviews-grid,
+  .listing-layout,
+  .details-grid,
+  .two-col-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 22px;
+  }
+  .header-actions {
+    gap: 12px;
+  }
+  .action-link span:not(.icon):not(.badge) {
+    display: none;
+  }
+  .trust-strip {
+    grid-template-columns: 1fr;
+  }
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+  .card-actions {
+    flex-direction: column;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
