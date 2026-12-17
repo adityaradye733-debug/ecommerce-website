@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout – SareeStyle</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <!-- Official Razorpay Checkout Script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+        <a href="index.html" class="logo">
+          <span class="logo-icon">S</span> SareeStyle
+        </a>
+        <div class="header-actions">
+          <a href="cart.html" class="action-link">
+            <span class="icon">🛒</span>
+            <span class="badge" id="cart-count">0</span>
+            <span>Cart</span>
+          </a>
+          <a href="orders.html" class="action-link">
+            <span class="icon">📦</span>
+            <span>Orders</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-banner">
+    <div class="container">
+      <h1>Secure Checkout</h1>
+      <p>Complete your delivery details, coupon & payment method</p>
+    </div>
+  </div>
+
+  <div class="container" style="margin-bottom:40px;" id="checkout-container">
+    <div class="two-col-layout">
+      <!-- Left: Customer & Delivery Address Form -->
+      <div class="panel">
+        <h3 style="color:var(--secondary);margin-bottom:16px;">1. Customer & Delivery Address</h3>
+        <form id="checkout-form" novalidate>
+          <div class="form-group">
+            <label for="cust-name">Full Name *</label>
+            <input type="text" id="cust-name" class="form-control" placeholder="Priya Sharma" required />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label for="cust-email">Email Address *</label>
+              <input type="email" id="cust-email" class="form-control" placeholder="priya@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="cust-phone">Phone Number *</label>
+              <input type="tel" id="cust-phone" class="form-control" placeholder="9876543210" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-address">Street Address / House No. / Landmark *</label>
+            <textarea id="cust-address" rows="2" class="form-control" placeholder="Flat 402, Lotus Apartments, MG Road" required></textarea>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+            <div class="form-group">
+              <label for="cust-city">City *</label>
+              <input type="text" id="cust-city" class="form-control" placeholder="Mumbai" required />
+            </div>
+            <div class="form-group">
+              <label for="cust-state">State *</label>
+              <input type="text" id="cust-state" class="form-control" placeholder="Maharashtra" required />
+            </div>
+            <div class="form-group">
+              <label for="cust-pincode">Pincode *</label>
+              <input type="text" id="cust-pincode" class="form-control" placeholder="400001" required />
+            </div>
+          </div>
+
+          <h3 style="color:var(--secondary);margin:20px 0 12px;">2. Select Payment Method</h3>
+
+          <label class="filter-option" style="padding:10px;border:1px solid var(--border-color);border-radius:var(--radius-sm);margin-bottom:10px;">
+            <input type="radio" name="paymentMethod" value="COD" checked>
+            <div>
+              <strong>Cash on Delivery (COD)</strong>
+              <div style="font-size:12px;color:var(--text-muted);">Pay cash or UPI when your saree is delivered</div>
+            </div>
+          </label>
+
+          <label class="filter-option" style="padding:10px;border:1px solid var(--border-color);border-radius:var(--radius-sm);margin-bottom:16px;">
+            <input type="radio" name="paymentMethod" value="RAZORPAY">
+            <div>
+              <strong>Online Payment (Razorpay Test / Demo Mode)</strong>
+              <div style="font-size:12px;color:var(--text-muted);">UPI, Cards, NetBanking via Razorpay Checkout popup</div>
+            </div>
+          </label>
+
+          <button type="submit" id="place-order-btn" class="btn btn-primary btn-block" style="padding:13px;font-size:15px;">
+            Place Order
+          </button>
+
+          <div class="demo-note">
+            <strong>Razorpay Test Mode & Security Note:</strong> This frontend demo uses a public Razorpay Test Key (<code>rzp_test_...</code>) for demonstration only. Never place your Razorpay <code>key_secret</code> in frontend JavaScript. In production, create Razorpay orders on a secure backend server and verify payment signatures server-side before marking payments as verified.
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Order Summary & Coupon -->
+      <div class="panel" style="height:fit-content;">
+        <h3 style="color:var(--secondary);margin-bottom:14px;">Order Summary</h3>
+        <div id="checkout-items-list" style="margin-bottom:14px;border-bottom:1px solid #f0e8f4;padding-bottom:10px;"></div>
+
+        <div class="form-group">
+          <label for="coupon-input">Apply Coupon Code</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="coupon-input" class="form-control" placeholder="Try SAREE10 or FESTIVE20" />
+            <button type="button" id="apply-coupon-btn" class="btn btn-secondary btn-sm">Apply</button>
+          </div>
+          <small id="coupon-message" style="display:block;margin-top:6px;font-weight:600;"></small>
+        </div>
+
+        <div id="checkout-totals-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        © 2026 SareeStyle. Built with HTML5, CSS3 & Vanilla JavaScript (Frontend Demo).
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
